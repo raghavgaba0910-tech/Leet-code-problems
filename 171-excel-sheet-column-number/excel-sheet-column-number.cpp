@@ -1,12 +1,16 @@
 class Solution {
 public:
     int titleToNumber(string columnTitle) {
-        int result = 0;
-        for(char c : columnTitle)
-        {
-            int d = c - 'A' + 1;
-            result = result * 26 + d;
+        int ans = 0 ; 
+        int n = columnTitle.size();
+        if(n == 1){ 
+            ans = ans + (columnTitle[0] - 'A' + 1) ;
+            return ans;
         }
-        return result;
+        for(int  i = 0 ; i < n ; i++) {
+            int x = (columnTitle[0] - 'A' + 1);
+            ans = ans*26 + (columnTitle[i] - 'A' + 1);
+        }          
+        return ans;
     }
 };
